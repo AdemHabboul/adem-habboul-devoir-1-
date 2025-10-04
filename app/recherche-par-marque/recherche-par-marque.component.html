@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="row">
+    <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+      <label class="form-label">Marque Categories</label>
+      <select
+        class="form-control form-control-lg"
+        id="idMar"
+        name="idMar"
+        [(ngModel)]="idMarque"
+        (change)="onChange()"
+      >
+        <option value="" disabled selected>Select a marque category</option>
+        <option *ngFor="let mar of marques" [value]="mar.idMar">
+          {{ mar.nomMar }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-body table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+
+            <th>Price</th>
+            <th>Creation Date</th>
+            <th>Marque</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="vetements?.length === 0">
+            <td colspan="7" class="text-center">No vetements found for the selected category</td>
+          </tr>
+          <tr *ngFor="let vetement of vetements">
+            <td>{{ vetement.idVetement }}</td>
+            <td>{{ vetement.nomVetement }}</td>
+            <td>{{ vetement.prixVetement | currency }}</td>
+            <td>{{ vetement.dateCreation | date: 'mediumDate' }}</td>
+            <td>{{ vetement.marque.nomMar || 'Not specified' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

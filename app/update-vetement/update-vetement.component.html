@@ -1,0 +1,76 @@
+<div class="container">
+  <h2>Modifier un Supplément</h2>
+  <div *ngIf="loading" class="text-center">
+    <p>Chargement...</p>
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+  <form (ngSubmit)="updateVetement()" #suppForm="ngForm">
+    <div hidden class="form-group">
+      <label>ID Supplément</label>
+      <input
+        type="number"
+        [(ngModel)]="currentVetement.idVetement"
+        name="idVetement"
+        class="form-control"
+      />
+    </div>
+    <div class="form-group">
+      <label>Nom Supplément</label>
+      <input
+        type="text"
+        [(ngModel)]="currentVetement.nomVetement"
+        name="nomVetement"
+        class="form-control"
+        required
+      />
+    </div>
+    <div class="form-group">
+      <label>Prix Supplément</label>
+      <input
+        type="number"
+        [(ngModel)]="currentVetement.prixVetement"
+        name="prixVetement"
+        class="form-control"
+        required
+        min="0"
+      />
+    </div>
+   
+    <div class="form-group">
+      <label>Date Création</label>
+      <input
+        type="date"
+        [ngModel]="currentVetement.dateCreation | date: 'yyyy-MM-dd'"
+        (ngModelChange)="currentVetement.dateCreation = $event"
+        name="dateCreation"
+        class="form-control"
+        required
+      />
+    </div>
+    <div class="form-group">
+      <label>Martionnelle</label>
+      <select
+        [(ngModel)]="updatedMarId"
+        name="idMar"
+        class="form-control"
+        required
+      >
+        <option [ngValue]="null" disabled>Sélectionnez une catégorie</option>
+        <option *ngFor="let mar of marques; trackBy: trackByMarque" [ngValue]="mar.idMar">
+          {{ mar.nomMar }}
+        </option>
+      </select>
+    </div>
+    <div class="mt-2">
+      <button
+        type="submit"
+        [disabled]="!suppForm.valid"
+        class="btn btn-success"
+      >
+        Modifier
+      </button>
+    </div>
+  </form>
+</div>
